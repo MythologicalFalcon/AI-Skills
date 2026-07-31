@@ -1,8 +1,8 @@
 ---
 name: humanize
-description: Write prose that does not read as machine-generated. Strips the tells catalogued on Wikipedia:Signs of AI writing - inflated significance, promotional adjectives, trailing "-ing" analysis clauses, vague attribution, "not just X but Y", rule-of-three rhythm, em dashes, Title Case headings, bold-lead bullet lists. Use for any prose the user will read or publish: chat replies, READMEs, docs, commit messages, PR descriptions, comments, emails, blog posts, marketing copy, reports. Also use when the user says "humanize", "make this sound human", "sounds like AI", "less AI-sounding", "rewrite this naturally", or complains that text reads as generated.
+description: 'Write prose that does not read as machine-generated. Strips the tells catalogued on Wikipedia:Signs of AI writing - inflated significance, promotional adjectives, trailing "-ing" analysis clauses, vague attribution, "not just X but Y", rule-of-three rhythm, em dashes, Title Case headings, bold-lead bullet lists. Use for any prose the user will read or publish, including chat replies, READMEs, docs, commit messages, PR descriptions, code comments, emails, blog posts, marketing copy, and reports. Also use when the user says "humanize", "make this sound human", "sounds like AI", "less AI-sounding", "rewrite this naturally", or complains that text reads as generated.'
 version: 1.0.0
-source: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+source: 'https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing'
 ---
 
 # Humanize

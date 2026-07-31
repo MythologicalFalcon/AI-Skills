@@ -85,11 +85,36 @@ skill is invoked, so length there costs nothing until it is needed.
 Keep one skill to one job. A skill that covers three unrelated things fires at
 the wrong times for two of them.
 
-Check the manifests before pushing:
+The directory name is the invocation name. `skills/humanize/` becomes
+`/ai:humanize`. Keep the frontmatter `name` identical to the directory to avoid
+confusion, and use no spaces or path separators.
+
+Skills from different plugins never collide, because the plugin name is the
+namespace. Two skills inside this plugin do collide, so keep directory names
+distinct.
+
+### Quote the description
+
+Wrap `description` in single quotes. An unquoted YAML scalar breaks on a colon
+followed by a space, and a broken frontmatter block does not stop the skill from
+loading. It loads with every field silently dropped, which means an empty
+description, which means the skill never fires on its own.
+
+```yaml
+description: 'Use for X, including A, B, and C. Also when the user says "foo".'
+```
+
+Single quotes let you keep double quotes and colons inside the text. Double an
+apostrophe if you need one.
+
+### Validate before pushing
 
 ```
-claude plugin validate .
+claude plugin validate .            # manifests only
+claude plugin validate ./plugins/ai # manifests AND skill frontmatter
 ```
+
+The first command passes even when a skill is broken. Run the second one.
 
 ## Renaming
 
