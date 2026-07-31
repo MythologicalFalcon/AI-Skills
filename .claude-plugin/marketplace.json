@@ -1,0 +1,20 @@
+{
+  "name": "falcon-skills",
+  "owner": {
+    "name": "MythologicalFalcon",
+    "url": "https://github.com/MythologicalFalcon"
+  },
+  "description": "Personal Claude Code skills",
+  "plugins": [
+    {
+      "name": "ai-skills",
+      "source": "./plugins/ai-skills",
+      "description": "Writing and workflow skills. Includes humanize, which strips the tells that make prose read as machine-generated.",
+      "author": {
+        "name": "MythologicalFalcon"
+      },
+      "repository": "https://github.com/MythologicalFalcon/AI-Skills",
+      "keywords": ["writing", "prose", "humanize", "editing"]
+    }
+  ]
+}

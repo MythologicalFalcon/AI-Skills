@@ -1,49 +1,70 @@
 # AI-Skills
 
-Skills for [Claude Code](https://claude.com/claude-code). One directory per skill,
-each holding a `SKILL.md` with YAML frontmatter that Claude reads to decide when
-the skill applies.
+Skills for [Claude Code](https://claude.com/claude-code), published as a plugin
+marketplace.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| [humanize](skills/humanize) | Writes prose that does not read as machine-generated. Strips the tells listed on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). |
+| [humanize](plugins/ai-skills/skills/humanize) | Writes prose that does not read as machine-generated. Strips the tells listed on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). |
 
 ## Install
 
-Personal skills live in `~/.claude/skills/`. Project skills live in
-`.claude/skills/` inside the repo. Both work the same way.
+In Claude Code:
 
-Clone once, then symlink the skills you want. Symlinks mean a `git pull` updates
-them in place.
+```
+/plugin marketplace add MythologicalFalcon/AI-Skills
+/plugin install ai-skills@falcon-skills
+/reload-plugins
+```
 
-macOS and Linux:
+Plugin skills are namespaced by plugin name, so `humanize` is invoked as
+`/ai-skills:humanize`. It also fires on its own when the description matches
+what you are doing.
+
+Later, pull new skills with:
+
+```
+/plugin marketplace update falcon-skills
+```
+
+Plugin versions are not pinned, so every commit here counts as a new version
+and updates flow through on refresh.
+
+### Without the marketplace
+
+Symlink a single skill into `~/.claude/skills/` if you want it outside the
+plugin system.
 
 ```bash
 git clone git@github.com:MythologicalFalcon/AI-Skills.git
-ln -s "$PWD/AI-Skills/skills/humanize" ~/.claude/skills/humanize
+ln -s "$PWD/AI-Skills/plugins/ai-skills/skills/humanize" ~/.claude/skills/humanize
 ```
 
 Windows, in an elevated PowerShell or with Developer Mode on:
 
 ```powershell
-git clone git@github.com:MythologicalFalcon/AI-Skills.git
-New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\humanize" -Target "$PWD\AI-Skills\skills\humanize"
+New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\humanize" -Target "$PWD\AI-Skills\plugins\ai-skills\skills\humanize"
 ```
 
-If symlinks are awkward, copy the directory instead. You then re-copy after
-each pull.
+Do not do both for the same skill. You end up with two copies loaded under
+different names.
 
-Restart Claude Code afterwards. Check it loaded with `/humanize`.
+## Layout
+
+```
+.claude-plugin/marketplace.json     catalog, one entry per plugin
+plugins/ai-skills/
+  .claude-plugin/plugin.json        plugin manifest
+  skills/
+    humanize/SKILL.md
+```
 
 ## Adding a skill
 
-```
-skills/
-  your-skill/
-    SKILL.md
-```
+Drop a directory into `plugins/ai-skills/skills/`, then commit. Nothing else
+needs editing, because plugins discover `skills/<name>/SKILL.md` by convention.
 
 `SKILL.md` needs frontmatter:
 
@@ -63,3 +84,9 @@ skill is invoked, so length there costs nothing until it is needed.
 
 Keep one skill to one job. A skill that covers three unrelated things fires at
 the wrong times for two of them.
+
+Check the manifests before pushing:
+
+```
+claude plugin validate .
+```
