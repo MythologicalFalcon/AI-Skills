@@ -1,4 +1,4 @@
-# AI-Skills
+# AI
 
 Skills for [Claude Code](https://claude.com/claude-code), published as a plugin
 marketplace.
@@ -7,21 +7,21 @@ marketplace.
 
 | Skill | What it does |
 |---|---|
-| [humanize](plugins/ai-skills/skills/humanize) | Writes prose that does not read as machine-generated. Strips the tells listed on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). |
+| [humanize](plugins/ai/skills/humanize) | Writes prose that does not read as machine-generated. Strips the tells listed on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). |
 
 ## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add MythologicalFalcon/AI-Skills
-/plugin install ai-skills@falcon-skills
+/plugin marketplace add MythologicalFalcon/AI
+/plugin install ai@falcon-skills
 /reload-plugins
 ```
 
 Plugin skills are namespaced by plugin name, so `humanize` is invoked as
-`/ai-skills:humanize`. It also fires on its own when the description matches
-what you are doing.
+`/ai:humanize`. It also fires on its own when the description matches what you
+are doing.
 
 Later, pull new skills with:
 
@@ -38,14 +38,14 @@ Symlink a single skill into `~/.claude/skills/` if you want it outside the
 plugin system.
 
 ```bash
-git clone git@github.com:MythologicalFalcon/AI-Skills.git
-ln -s "$PWD/AI-Skills/plugins/ai-skills/skills/humanize" ~/.claude/skills/humanize
+git clone git@github.com:MythologicalFalcon/AI.git
+ln -s "$PWD/AI/plugins/ai/skills/humanize" ~/.claude/skills/humanize
 ```
 
 Windows, in an elevated PowerShell or with Developer Mode on:
 
 ```powershell
-New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\humanize" -Target "$PWD\AI-Skills\plugins\ai-skills\skills\humanize"
+New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\humanize" -Target "$PWD\AI\plugins\ai\skills\humanize"
 ```
 
 Do not do both for the same skill. You end up with two copies loaded under
@@ -55,7 +55,7 @@ different names.
 
 ```
 .claude-plugin/marketplace.json     catalog, one entry per plugin
-plugins/ai-skills/
+plugins/ai/
   .claude-plugin/plugin.json        plugin manifest
   skills/
     humanize/SKILL.md
@@ -63,8 +63,8 @@ plugins/ai-skills/
 
 ## Adding a skill
 
-Drop a directory into `plugins/ai-skills/skills/`, then commit. Nothing else
-needs editing, because plugins discover `skills/<name>/SKILL.md` by convention.
+Drop a directory into `plugins/ai/skills/`, then commit. Nothing else needs
+editing, because plugins discover `skills/<name>/SKILL.md` by convention.
 
 `SKILL.md` needs frontmatter:
 
@@ -90,3 +90,14 @@ Check the manifests before pushing:
 ```
 claude plugin validate .
 ```
+
+## Renaming
+
+If a plugin is renamed, add the old name to `renames` in `marketplace.json` so
+installed copies migrate instead of breaking:
+
+```json
+"renames": { "old-name": "new-name" }
+```
+
+Map to `null` instead of a string when a plugin is removed outright.

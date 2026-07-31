@@ -1,11 +1,11 @@
 {
-  "name": "ai-skills",
+  "name": "ai",
   "description": "Writing and workflow skills. Includes humanize, which strips the tells that make prose read as machine-generated.",
   "author": {
     "name": "MythologicalFalcon",
     "url": "https://github.com/MythologicalFalcon"
   },
-  "homepage": "https://github.com/MythologicalFalcon/AI-Skills",
-  "repository": "https://github.com/MythologicalFalcon/AI-Skills",
+  "homepage": "https://github.com/MythologicalFalcon/AI",
+  "repository": "https://github.com/MythologicalFalcon/AI",
   "keywords": ["writing", "prose", "humanize", "editing"]
 }
